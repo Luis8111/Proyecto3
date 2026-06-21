@@ -76,35 +76,54 @@ function ClientDataForm({ initialData, onDataSubmitted, businessTypeOptions }) {
     }
   }
 
+  const handleBlur = (e) => {
+    const { name, value } = e.target
+    const message = validateField(name, value)
+    setErrors((prev) => ({
+      ...prev,
+      [name]: message
+    }))
+  }
+
+  const validateField = (name, value) => {
+    const trimmed = (value ?? '').trim()
+
+    switch (name) {
+      case 'ownerName':
+        if (!trimmed) return 'El nombre del propietario es requerido'
+        if (trimmed.length < 3) return 'Ingresa al menos 3 caracteres'
+        return ''
+      case 'email':
+        if (!trimmed) return 'El email es requerido'
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return 'El email no es válido (ej: nombre@dominio.com)'
+        return ''
+      case 'phone': {
+        if (!trimmed) return 'El teléfono es requerido'
+        const digits = trimmed.replace(/\D/g, '')
+        if (!/^\+?[\d\s\-()]+$/.test(trimmed)) return 'El teléfono solo puede contener números, espacios, +, - y ()'
+        if (digits.length < 8) return 'El teléfono debe tener al menos 8 dígitos'
+        return ''
+      }
+      case 'type':
+        if (!trimmed) return 'El tipo de negocio es requerido'
+        return ''
+      case 'company':
+        if (!trimmed) return 'El nombre de la empresa es requerido'
+        return ''
+      case 'city':
+        if (!trimmed) return 'La ciudad es requerida'
+        return ''
+      default:
+        return ''
+    }
+  }
+
   const validateForm = () => {
     const newErrors = {}
 
-    if (!formData.ownerName.trim()) {
-      newErrors.ownerName = 'El nombre del propietario es requerido'
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = 'El email es requerido'
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'El email no es válido'
-    }
-
-    if (!formData.phone.trim()) {
-      newErrors.phone = 'El teléfono es requerido'
-    } else if (!/^\+?[\d\s\-()]{7,}$/.test(formData.phone)) {
-      newErrors.phone = 'El teléfono no es válido'
-    }
-
-    if (!formData.type.trim()) {
-      newErrors.type = 'El tipo de negocio es requerido'
-    }
-
-    if (!formData.company.trim()) {
-      newErrors.company = 'El nombre de la empresa es requerido'
-    }
-
-    if (!formData.city.trim()) {
-      newErrors.city = 'La ciudad es requerida'
+    for (const field of ['ownerName', 'email', 'phone', 'type', 'company', 'city']) {
+      const message = validateField(field, formData[field])
+      if (message) newErrors[field] = message
     }
 
     return newErrors
