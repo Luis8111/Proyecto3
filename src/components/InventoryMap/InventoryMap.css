@@ -1,0 +1,70 @@
+.inventory-map {
+  margin: 2rem 0;
+}
+
+.map-card {
+  background: #111827;
+  border-radius: 28px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.2);
+  padding: 1.75rem;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.map-header h3 {
+  margin: 0;
+  color: #f8fafc;
+}
+
+.map-level {
+  display: inline-flex;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  color: white;
+  font-weight: 700;
+}
+
+.map-body {
+  display: grid;
+  gap: 1rem;
+}
+
+.map-visual {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.map-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  color: white;
+  font-weight: 700;
+}
+
+.map-bar span {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.map-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  color: #cbd5e1;
+}
+
+.map-footer strong {
+  color: #f8fafc;
+}

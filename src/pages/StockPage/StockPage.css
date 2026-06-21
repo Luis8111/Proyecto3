@@ -1,0 +1,218 @@
+.stock-page {
+  padding: 3rem 0;
+}
+
+.stock-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+  padding: 2rem;
+  border-radius: 28px;
+  border: 1px solid rgba(71, 85, 105, 0.18);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+}
+
+.stock-page-header span {
+  display: inline-block;
+  color: #38bdf8;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.stock-page-header h2 {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 2.5rem);
+  color: #f8fafc;
+}
+
+.stock-page-header p {
+  margin: 0.75rem 0 0;
+  color: #cbd5e1;
+  max-width: 640px;
+}
+
+.stock-page-header .plan-badge {
+  margin-top: 1rem;
+  display: inline-flex;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.business-info {
+  margin-top: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+  font-weight: 700;
+}
+
+.business-info strong {
+  margin-right: 0.5rem;
+}
+
+.business-selector {
+  margin-top: 1rem;
+}
+
+.business-select {
+  width: 100%;
+  max-width: 380px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #1f2937;
+  color: #f8fafc;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.business-select:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+.business-select option {
+  background: #111827;
+  color: #f8fafc;
+}
+
+.plan-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.plan-switcher-button {
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #111827;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.plan-switcher-button--active {
+  background: #38bdf8;
+  color: #0f172a;
+  border-color: #38bdf8;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.action-button {
+  padding: 0.9rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: #111827;
+  color: #38bdf8;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.action-button--primary {
+  background: #22c55e;
+  color: #0f172a;
+  border-color: transparent;
+}
+
+.action-button--danger {
+  background: #ef4444;
+  color: #f8fafc;
+  border-color: transparent;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.9rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 16px 30px rgba(56, 189, 248, 0.12);
+}
+
+.plan-enhancements {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 2rem;
+}
+
+.enhancements-card {
+  background: #111827;
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.2);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.enhancements-card--highlight {
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.enhancements-card h3 {
+  margin-top: 0;
+  color: #f8fafc;
+}
+
+.enhancements-card p,
+.enhancements-card li {
+  margin: 0.75rem 0 0;
+  color: #cbd5e1;
+  line-height: 1.75;
+}
+
+.alert-panel {
+  background: #1f2937;
+  border-radius: 24px;
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  border: 1px solid rgba(249, 115, 22, 0.25);
+}
+
+.alert-panel h3 {
+  margin-top: 0;
+  color: #f8fafc;
+}
+
+.alert-panel p,
+.alert-panel li {
+  color: #f8fafc;
+}
+
+.alert-panel ul {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 960px) {
+  .plan-enhancements {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .stock-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
