@@ -76,35 +76,54 @@ function ClientDataForm({ initialData, onDataSubmitted, businessTypeOptions }) {
     }
   }
 
+  const handleBlur = (e) => {
+    const { name, value } = e.target
+    const message = validateField(name, value)
+    setErrors((prev) => ({
+      ...prev,
+      [name]: message
+    }))
+  }
+
+  const validateField = (name, value) => {
+    const trimmed = (value ?? '').trim()
+
+    switch (name) {
+      case 'ownerName':
+        if (!trimmed) return 'El nombre del propietario es requerido'
+        if (trimmed.length < 3) return 'Ingresa al menos 3 caracteres'
+        return ''
+      case 'email':
+        if (!trimmed) return 'El email es requerido'
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return 'El email no es válido (ej: nombre@dominio.com)'
+        return ''
+      case 'phone': {
+        if (!trimmed) return 'El teléfono es requerido'
+        const digits = trimmed.replace(/\D/g, '')
+        if (!/^\+?[\d\s\-()]+$/.test(trimmed)) return 'El teléfono solo puede contener números, espacios, +, - y ()'
+        if (digits.length < 8) return 'El teléfono debe tener al menos 8 dígitos'
+        return ''
+      }
+      case 'type':
+        if (!trimmed) return 'El tipo de negocio es requerido'
+        return ''
+      case 'company':
+        if (!trimmed) return 'El nombre de la empresa es requerido'
+        return ''
+      case 'city':
+        if (!trimmed) return 'La ciudad es requerida'
+        return ''
+      default:
+        return ''
+    }
+  }
+
   const validateForm = () => {
     const newErrors = {}
 
-    if (!formData.ownerName.trim()) {
-      newErrors.ownerName = 'El nombre del propietario es requerido'
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = 'El email es requerido'
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'El email no es válido'
-    }
-
-    if (!formData.phone.trim()) {
-      newErrors.phone = 'El teléfono es requerido'
-    } else if (!/^\+?[\d\s\-()]{7,}$/.test(formData.phone)) {
-      newErrors.phone = 'El teléfono no es válido'
-    }
-
-    if (!formData.type.trim()) {
-      newErrors.type = 'El tipo de negocio es requerido'
-    }
-
-    if (!formData.company.trim()) {
-      newErrors.company = 'El nombre de la empresa es requerido'
-    }
-
-    if (!formData.city.trim()) {
-      newErrors.city = 'La ciudad es requerida'
+    for (const field of ['ownerName', 'email', 'phone', 'type', 'company', 'city']) {
+      const message = validateField(field, formData[field])
+      if (message) newErrors[field] = message
     }
 
     return newErrors
@@ -140,10 +159,14 @@ function ClientDataForm({ initialData, onDataSubmitted, businessTypeOptions }) {
                 name="ownerName"
                 value={formData.ownerName}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="Tu nombre completo"
+                maxLength={80}
+                aria-invalid={errors.ownerName ? 'true' : 'false'}
+                aria-describedby={errors.ownerName ? 'ownerName-error' : undefined}
                 className={errors.ownerName ? 'input-error' : ''}
               />
-              {errors.ownerName && <span className="error-text">{errors.ownerName}</span>}
+              {errors.ownerName && <span id="ownerName-error" className="error-text">{errors.ownerName}</span>}
             </div>
 
             <div className="form-group">
@@ -154,10 +177,14 @@ function ClientDataForm({ initialData, onDataSubmitted, businessTypeOptions }) {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="tu@email.com"
+                maxLength={120}
+                aria-invalid={errors.email ? 'true' : 'false'}
+                aria-describedby={errors.email ? 'email-error' : undefined}
                 className={errors.email ? 'input-error' : ''}
               />
-              {errors.email && <span className="error-text">{errors.email}</span>}
+              {errors.email && <span id="email-error" className="error-text">{errors.email}</span>}
             </div>
           </div>
 
@@ -170,10 +197,14 @@ function ClientDataForm({ initialData, onDataSubmitted, businessTypeOptions }) {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="+1 (555) 123-4567"
+                onBlur={handleBlur}
+                placeholder="+56 9 1234 5678"
+                maxLength={20}
+                aria-invalid={errors.phone ? 'true' : 'false'}
+                aria-describedby={errors.phone ? 'phone-error' : undefined}
                 className={errors.phone ? 'input-error' : ''}
               />
-              {errors.phone && <span className="error-text">{errors.phone}</span>}
+              {errors.phone && <span id="phone-error" className="error-text">{errors.phone}</span>}
             </div>
 
             <div className="form-group">
@@ -183,6 +214,9 @@ function ClientDataForm({ initialData, onDataSubmitted, businessTypeOptions }) {
                 name="type"
                 value={formData.type}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                aria-invalid={errors.type ? 'true' : 'false'}
+                aria-describedby={errors.type ? 'type-error' : undefined}
                 className={errors.type ? 'input-error' : ''}
               >
                 <option value="">Selecciona el tipo de negocio</option>
@@ -192,7 +226,7 @@ function ClientDataForm({ initialData, onDataSubmitted, businessTypeOptions }) {
                   </option>
                 ))}
               </select>
-              {errors.type && <span className="error-text">{errors.type}</span>}
+              {errors.type && <span id="type-error" className="error-text">{errors.type}</span>}
             </div>
           </div>
           <div className="form-row">
@@ -204,10 +238,14 @@ function ClientDataForm({ initialData, onDataSubmitted, businessTypeOptions }) {
                 name="company"
                 value={formData.company}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="Mi empresa"
+                maxLength={80}
+                aria-invalid={errors.company ? 'true' : 'false'}
+                aria-describedby={errors.company ? 'company-error' : undefined}
                 className={errors.company ? 'input-error' : ''}
               />
-              {errors.company && <span className="error-text">{errors.company}</span>}
+              {errors.company && <span id="company-error" className="error-text">{errors.company}</span>}
             </div>
           </div>
 
@@ -220,10 +258,14 @@ function ClientDataForm({ initialData, onDataSubmitted, businessTypeOptions }) {
                 name="city"
                 value={formData.city}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="Tu ciudad"
+                maxLength={60}
+                aria-invalid={errors.city ? 'true' : 'false'}
+                aria-describedby={errors.city ? 'city-error' : undefined}
                 className={errors.city ? 'input-error' : ''}
               />
-              {errors.city && <span className="error-text">{errors.city}</span>}
+              {errors.city && <span id="city-error" className="error-text">{errors.city}</span>}
             </div>
           </div>
 
